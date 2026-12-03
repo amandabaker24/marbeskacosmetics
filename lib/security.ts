@@ -21,11 +21,31 @@ export async function anonymousSession() {
   return hashToken(token);
 }
 
+function servingUrl(request: Request) {
+  const url = new URL(request.url);
+  const onVercel = process.env.VERCEL === "1";
+  // Next.js can use its listen address in request.url. Vercel supplies the public
+  // host and protocol, and direct requests carry the browser's target in Host.
+  const host = (onVercel ? request.headers.get("x-forwarded-host") : null) ?? request.headers.get("host");
+  const protocol = (onVercel ? request.headers.get("x-forwarded-proto") : null) ?? url.protocol.slice(0, -1);
+  if (!host || /[\s,/@?#\\]/.test(host) || (protocol !== "http" && protocol !== "https")) return url;
+  return URL.parse(`${protocol}://${host}`) ?? url;
+}
+
 export function assertOrigin(request: Request) {
   const origin = request.headers.get("origin");
-  const expected = process.env.APP_URL ? new URL(process.env.APP_URL).origin : new URL(request.url).origin;
-  if (origin && origin !== expected) throw new RequestError("This request came from an unrecognized page.", 403);
-  if (!origin && request.headers.get("sec-fetch-site") === "cross-site") throw new RequestError("This request came from an unrecognized page.", 403);
+  const site = request.headers.get("sec-fetch-site");
+  const address = servingUrl(request);
+  if (site !== "cross-site" && site !== "same-site") {
+    if (!origin || origin === address.origin) return address.hostname;
+
+    // Self-hosted reverse proxies may expose an internal URL to Next.js.
+    const configured = process.env.VERCEL !== "1" && process.env.APP_URL
+      ? URL.parse(process.env.APP_URL)
+      : null;
+    if (configured && origin === configured.origin) return configured.hostname;
+  }
+  throw new RequestError("This request came from an unrecognized page.", 403);
 }
 
 export async function rateLimit(headers: Headers, action: string, limit: number, windowMs: number, subject?: string) {
@@ -46,7 +66,7 @@ export async function rateLimit(headers: Headers, action: string, limit: number,
   if (Math.random() < .01) await db.rateLimit.deleteMany({ where: { expiresAt: { lt: new Date(Date.now() - day) } } });
 }
 
-export async function verifyChallenge(token: string | undefined, website: string | undefined) {
+export async function verifyChallenge(token: string | undefined, website: string | undefined, hostname: string) {
   if (website) throw new RequestError("We couldn’t verify this submission.");
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) {
@@ -54,14 +74,13 @@ export async function verifyChallenge(token: string | undefined, website: string
     return;
   }
   if (!token) throw new RequestError("Please complete the verification before submitting.");
-  const address = process.env.APP_URL && new URL(process.env.APP_URL).hostname;
   const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST",
     body: new URLSearchParams({ secret, response: token }),
     signal: AbortSignal.timeout(8000),
   });
   const result: { success?: boolean; hostname?: string } = await response.json();
-  if (!response.ok || !result.success || (address && process.env.NODE_ENV === "production" && result.hostname !== address)) {
+  if (!response.ok || !result.success || (process.env.NODE_ENV === "production" && result.hostname !== hostname)) {
     throw new RequestError("Verification expired. Please try again.");
   }
 }

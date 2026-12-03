@@ -9,16 +9,16 @@ import { mailConfiguration } from "@/lib/mail";
 import { unsubscribeWaitlist } from "@/lib/waitlist-unsubscribe";
 import { deliverWaitlistWelcome } from "@/lib/waitlist-welcome";
 
-type Handlers = { [K in keyof typeof requestSchemas]: (data: z.infer<(typeof requestSchemas)[K]>, headers: Headers) => Promise<object> };
+type Handlers = { [K in keyof typeof requestSchemas]: (data: z.infer<(typeof requestSchemas)[K]>, headers: Headers, hostname: string) => Promise<object> };
 const hour = 3600000;
 
 const handlers: Handlers = {
-  async "survey/start"({ tracking, token, website }, headers) {
+  async "survey/start"({ tracking, token, website }, headers, hostname) {
     const anonymousSessionId = await anonymousSession();
     await rateLimit(headers, "survey-start", 20, hour);
     const existing = await db.surveySession.findUnique({ where: { anonymousSessionId_surveyVersion: { anonymousSessionId, surveyVersion } }, include: { responses: true } });
     if (existing) return { status: existing.status, answers: Object.fromEntries(existing.responses.map(({ questionKey, answerJson }) => [questionKey, answerJson])) };
-    await verifyChallenge(token, website);
+    await verifyChallenge(token, website, hostname);
     const session = await db.surveySession.upsert({
       where: { anonymousSessionId_surveyVersion: { anonymousSessionId, surveyVersion } },
       update: {},
@@ -71,10 +71,10 @@ const handlers: Handlers = {
     const saved = await db.surveyResponse.findMany({ where: { session: { anonymousSessionId, surveyVersion } } });
     return { ok: true, recorded, answers: Object.fromEntries(saved.map(({ questionKey, answerJson }) => [questionKey, answerJson])) };
   },
-  async "products/vote"({ slug, token, website }, headers) {
+  async "products/vote"({ slug, token, website }, headers, hostname) {
     const anonymousSessionId = await anonymousSession();
     await rateLimit(headers, "concept-vote", 25, hour);
-    await verifyChallenge(token, website);
+    await verifyChallenge(token, website, hostname);
     const product = await db.productConcept.findUniqueOrThrow({ where: { slug } });
     const ballotKey = `priority:${anonymousSessionId}`;
     const previous = await db.productVote.findUnique({ where: { ballotKey }, select: { productConceptId: true } });
@@ -86,10 +86,10 @@ const handlers: Handlers = {
     });
     return { ok: true, recorded: true };
   },
-  async "products/feedback"({ slug, purchaseIntent, expectedPrice, feedback, purchaseBarrier, token, website }, headers) {
+  async "products/feedback"({ slug, purchaseIntent, expectedPrice, feedback, purchaseBarrier, token, website }, headers, hostname) {
     const anonymousSessionId = await anonymousSession();
     await rateLimit(headers, "concept-feedback", 15, hour);
-    await verifyChallenge(token, website);
+    await verifyChallenge(token, website, hostname);
     const product = await db.productConcept.findUniqueOrThrow({ where: { slug } });
     await db.productFeedback.createMany({
       skipDuplicates: true,
@@ -97,9 +97,9 @@ const handlers: Handlers = {
     });
     return { ok: true };
   },
-  async "waitlist/join"({ email, firstName, marketingConsent, tracking, token, website }, headers) {
+  async "waitlist/join"({ email, firstName, marketingConsent, tracking, token, website }, headers, hostname) {
     await rateLimit(headers, "waitlist-join", 12, hour);
-    await verifyChallenge(token, website);
+    await verifyChallenge(token, website, hostname);
     await rateLimit(headers, "waitlist-address", 3, hour, email);
     mailConfiguration();
     const timestamp = new Date();
@@ -157,9 +157,9 @@ const handlers: Handlers = {
     }
     return { ok: true };
   },
-  async contact({ email, name, message, token, website }, headers) {
+  async contact({ email, name, message, token, website }, headers, hostname) {
     await rateLimit(headers, "contact", 6, hour);
-    await verifyChallenge(token, website);
+    await verifyChallenge(token, website, hostname);
     const { resend, from } = mailConfiguration();
     const to = process.env.CONTACT_EMAIL;
     if (!to) throw new RequestError("Contact is temporarily unavailable. Please try again later.", 503);
@@ -173,7 +173,7 @@ export async function POST(request: Request, context: RouteContext<"/api/researc
   const action = requestKeySchema.safeParse((await context.params).action.join("/"));
   if (!action.success) return Response.json({ error: "Endpoint not found." }, { status: 404 });
   try {
-    assertOrigin(request);
+    const hostname = assertOrigin(request);
     if (!request.headers.get("content-type")?.startsWith("application/json")) throw new RequestError("Expected a JSON request.", 415);
     if (Number(request.headers.get("content-length")) > 24000) throw new RequestError("This submission is too large.", 413);
     const body = await request.text();
@@ -181,8 +181,8 @@ export async function POST(request: Request, context: RouteContext<"/api/researc
     const data = requestSchemas[action.data].safeParse(JSON.parse(body));
     if (!data.success) throw new RequestError("Please check the information you entered and try again.");
     // The route key selects both the validation schema and its matching handler.
-    const handler = handlers[action.data] as (input: typeof data.data, headers: Headers) => Promise<object>;
-    const result = await handler(data.data, request.headers);
+    const handler = handlers[action.data] as (input: typeof data.data, headers: Headers, hostname: string) => Promise<object>;
+    const result = await handler(data.data, request.headers, hostname);
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     if (error instanceof RequestError) return Response.json({ error: error.message }, { status: error.status });
