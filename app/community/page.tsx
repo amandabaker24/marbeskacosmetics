@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { WaitlistForm } from "@/components/forms";
 import { PageIntro } from "@/components/site";
 
-export const metadata: Metadata = { title: "The Founding Community", description: "Join the bkr waitlist for launch news and product development updates." };
+export const metadata: Metadata = { title: "The Founding Community", description: "Join the marbeska waitlist for launch news and product development updates." };
 export default function Community() {
   return <>
-    <PageIntro label="The founding community" title="Be First to Experience What's Next.">Follow bkr from early concept to launch.</PageIntro>
+    <PageIntro label="The founding community" title="Be First to Experience What's Next.">Follow marbeska from early concept to launch.</PageIntro>
     <div className="wrap page-body grid-two">
       <div className="prose-copy !m-0 !w-full">
         <h2 className="!mt-0">What You Can Look Forward To.</h2>

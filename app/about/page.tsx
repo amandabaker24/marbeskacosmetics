@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = { title: "Our Vision" };
 export default function AboutPage() {
   return <>
-    <PageIntro label="Our vision" title="The Science of Renewal.">bkr is developing luxury, science-inspired restorative skincare for skin longevity, visible signs of aging, moisture barrier support, and radiance.</PageIntro>
+    <PageIntro label="Our vision" title="The Science of Renewal.">marbeska is developing luxury, science-inspired restorative skincare for skin longevity, visible signs of aging, moisture barrier support, and radiance.</PageIntro>
     <section className="wrap grid-two page-body">
       <div className="texture-image"><Image src="/images/texture.webp" alt="Detail of a pearlescent cream texture" fill sizes="(max-width: 760px) 100vw, 48vw" /></div>
       <div className="prose-copy !w-full !m-0"><h2 className="!mt-0">Restore. Refine. Illuminate.</h2>

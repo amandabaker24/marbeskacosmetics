@@ -62,8 +62,8 @@ export type Answers = z.infer<typeof answersSchema>;
 export type QuestionKey = keyof Answers;
 export const questionKeys = Object.keys(answerSchemas) as QuestionKey[];
 export const surveyVersion = "discovery-2";
-export const consentVersion = "founding-2";
-export const marketingWording = "I agree to receive marketing emails from bkr. I can unsubscribe at any time.";
+export const consentVersion = "founding-3";
+export const marketingWording = "I agree to receive marketing emails from marbeska. I can unsubscribe at any time.";
 
 export const questions: Record<QuestionKey, {title: string; hint: string; options?: readonly string[]; multiple?: boolean; max?: number; exclusive?: string}> = {
   skinType: { title: "What best describes your skin?", hint: "Choose one. You can also indicate if your skin is sensitive.", options: skinTypes },
@@ -82,7 +82,7 @@ export const questions: Record<QuestionKey, {title: string; hint: string; option
   spending: { title: "How much do you typically spend on a single skincare product?", hint: "Choose one amount in USD.", options: spending },
   price: { title: "What is the maximum you would realistically consider paying for a 50 mL product?", hint: "Think about a product you would consider adding to your routine. Choose one amount in USD.", options: prices },
   ingredients: { title: "Are there ingredients or product characteristics you actively look for?", hint: "Select all that apply.", options: ingredients, multiple: true, exclusive: "No specific preference" },
-  product: { title: "Which concept, if any, would you most like bkr to develop first?", hint: "Choose one concept, or select None of these.", options: products },
+  product: { title: "Which concept, if any, would you most like marbeska to develop first?", hint: "Choose one concept, or select None of these.", options: products },
   feedback: { title: "What are your current skincare products missing, if anything?", hint: "Optional. Please leave out names, contact details, and medical information." },
   switching: { title: "What, if anything, would convince you to switch to a new skincare brand?", hint: "Optional. Please leave out names, contact details, and medical information." },
   testingInterest: { title: "Would you be interested in participating in future product testing?", hint: "This answer helps us gauge interest. Choose one.", options: testingInterest },

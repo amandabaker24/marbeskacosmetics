@@ -139,10 +139,10 @@ export function EmailPreference({ type }: {type: "confirm" | "unsubscribe"}) {
     try {
       await submitResearch(`waitlist/${type}`, { token });
       window.history.replaceState(null, "", window.location.pathname);
-      setStatus(confirm ? "Your email address is confirmed. Thank you for joining us." : "You’ve been unsubscribed from bkr marketing emails.");
+      setStatus(confirm ? "Your email address is confirmed. Thank you for joining us." : "You’ve been unsubscribed from marbeska marketing emails.");
     } catch (error) { setError(submitError(error)); } finally { setBusy(false); }
   }}>
-    <p>{confirm ? "Confirm your email address to complete your signup." : "Use the preferences link from your bkr email to unsubscribe."}</p>
+    <p>{confirm ? "Confirm your email address to complete your signup." : "Use the preferences link from your marbeska email to unsubscribe."}</p>
     <Status error={error} status={status} />
     {!status && <Button type="submit" disabled={busy}>{busy ? "Saving…" : confirm ? "Confirm Email Address" : "Unsubscribe"}</Button>}
     {!status && !error && <p className="small"><Link className="underlined" href={confirm ? "/community" : "/contact"}>{confirm ? "Visit the waitlist" : "Contact us for help"}</Link></p>}

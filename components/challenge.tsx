@@ -48,7 +48,7 @@ function Challenge({ token, trap, revision }: {
   return <>
     <label className="honeypot" aria-hidden="true">Leave blank<input ref={trap} tabIndex={-1} autoComplete="off" /></label>
     {sitekey && <>
-      <Script id="bkr-turnstile" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setFailed(true)} />
+      <Script id="marbeska-turnstile" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setFailed(true)} />
       <div ref={box} />
       {failed && <p className="form-error small" role="status">Verification couldn’t load. Refresh the page to try again.</p>}
     </>}

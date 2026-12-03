@@ -44,7 +44,7 @@ export default function Home() {
         <div className="section-mark"><Sparkle size={25} strokeWidth={1.05} aria-hidden="true" /></div>
         <p className="eyebrow centered">Our philosophy</p>
         <h2>Restore. Refine. <em>Illuminate.</em></h2>
-        <p>bkr is a luxury skincare brand in research and development. Our science-inspired approach to skin longevity explores moisture barrier support, visible signs of aging, and radiance.</p>
+        <p>marbeska is a luxury skincare brand in research and development. Our science-inspired approach to skin longevity explores moisture barrier support, visible signs of aging, and radiance.</p>
       </Reveal>
       <div className="wrap pillar-grid">
         {pillars.map(({ title, body, Icon }, index) => <section key={title} aria-labelledby={`pillar-${title.toLowerCase()}`}>
@@ -88,7 +88,7 @@ export default function Home() {
       <Reveal className="section-heading">
         <p className="eyebrow centered">The product lab</p>
         <h2>What We’re <em>Exploring.</em></h2>
-        <p>Four skincare concepts under development. Which would you like bkr to develop first?</p>
+        <p>Four skincare concepts under development. Which would you like marbeska to develop first?</p>
       </Reveal>
       <ConceptGrid reveal />
       <Reveal className="center"><Button asChild variant="outline"><Link href="/product-lab">Compare Product Concepts</Link></Button></Reveal>

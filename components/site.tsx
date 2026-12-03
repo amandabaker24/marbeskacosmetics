@@ -19,7 +19,7 @@ function scrollToDiscoveryTop(href: string) {
 }
 
 function Wordmark() {
-  return <Link href="/" className="wordmark" aria-label="bkr home">bkr</Link>;
+  return <Link href="/" className="wordmark" aria-label="marbeska home">marbeska</Link>;
 }
 
 export function Header() {
@@ -55,7 +55,7 @@ export function Footer() {
       <div><Wordmark /><p>The Science of Renewal.</p></div>
       <nav aria-label="Footer">{[...navigation, ["Founding Community", "/community"], ["Contact", "/contact"]].map(([label, href]) => <Link key={href} href={href} onNavigate={() => scrollToDiscoveryTop(href)}>{label}</Link>)}</nav>
     </div>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} bkr</span><nav aria-label="Legal"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/unsubscribe">Email preferences</Link></nav></div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} marbeska</span><nav aria-label="Legal"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/unsubscribe">Email preferences</Link></nav></div>
   </div></footer>;
 }
 

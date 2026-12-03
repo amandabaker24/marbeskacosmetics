@@ -163,7 +163,7 @@ const handlers: Handlers = {
     const { resend, from } = mailConfiguration();
     const to = process.env.CONTACT_EMAIL;
     if (!to) throw new RequestError("Contact is temporarily unavailable. Please try again later.", 503);
-    const result = await resend.emails.send({ from, to, replyTo: email, subject: "bkr contact form", text: `From ${name}\n\n${message}` });
+    const result = await resend.emails.send({ from, to, replyTo: email, subject: "marbeska contact form", text: `From ${name}\n\n${message}` });
     if (result.error) throw new RequestError("Your message couldn’t be sent. Please try again.", 503);
     return { ok: true };
   },

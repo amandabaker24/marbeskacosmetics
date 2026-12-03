@@ -9,8 +9,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: process.env.APP_URL ? new URL(process.env.APP_URL) : undefined,
-  title: { default: "bkr | The Science of Renewal", template: "%s | bkr" },
-  description: "Explore bkr, a luxury, science-inspired skincare brand researching skin longevity, visible signs of aging, radiance, and moisture barrier support.",
+  title: { default: "marbeska | The Science of Renewal", template: "%s | marbeska" },
+  description: "Explore marbeska, a luxury, science-inspired skincare brand researching skin longevity, visible signs of aging, radiance, and moisture barrier support.",
   openGraph: { type: "website", images: ["/images/fountain-vial.webp"] },
 };
 
