@@ -6,12 +6,12 @@ export const skinTypes = ["Dry", "Oily", "Combination", "Normal", "Sensitive", "
 export const concerns = [
   "Fine lines and wrinkles", "Loss of firmness", "Sun spots and age spots", "Hyperpigmentation",
   "Uneven skin tone", "Uneven skin texture", "Dullness", "Dryness and dehydration",
-  "Skin sensitivity", "Moisture barrier concerns", "Preventative skincare", "Radiance and glass skin",
+  "Skin sensitivity", "Acne", "Moisture barrier concerns", "Preventative skincare", "Radiance and glass skin",
   "Other", "No current concerns",
 ] as const;
 export const priorityConcerns = [
   "Fine lines and wrinkles", "Sun spots and discoloration", "Uneven skin texture", "Loss of firmness",
-  "Dryness and dehydration", "Dullness and lack of radiance", "Moisture barrier support", "Enlarged-looking pores",
+  "Dryness and dehydration", "Dullness and lack of radiance", "Moisture barrier support", "Enlarged-looking pores", "Acne",
 ] as const;
 export const retinoidUse = ["Retinol", "Retinal", "Both", "Neither currently", "Not sure"] as const;
 export const vitaminCUse = ["Most days", "Some days", "Not currently", "Not sure"] as const;

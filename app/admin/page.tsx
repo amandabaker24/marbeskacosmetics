@@ -13,6 +13,30 @@ export const metadata: Metadata = { title: "Research Dashboard", robots: { index
 const percent = (count: number, total: number) => total ? `${Math.round(100 * count / total)}%` : "—";
 const leaders = (data: Count[]) => data.filter(item => item.count === data[0]?.count).map(item => item.name).join(", ") || "—";
 
+const surveyCharts = {
+  skinType: "Skin Type",
+  sensitivity: "Skin Sensitivity",
+  concerns: "Skin Concerns",
+  priorityConcern: "Highest-Priority Concern",
+  results: "Desired Skin Results",
+  frustrations: "Product Frustrations",
+  irritation: "Product Irritation",
+  textures: "Texture Preferences",
+  routine: "Routine Size",
+  retinoidUse: "Retinol or Retinal Use",
+  vitaminCUse: "Vitamin C Use",
+  sunscreen: "Sunscreen Habits",
+  performance: "Expected Product Performance",
+  spending: "Typical Skincare Spending",
+  price: "Willingness to Pay",
+  ingredients: "Ingredient Preferences",
+  product: "Survey Product Choices",
+  testingInterest: "Future Testing Interest",
+  age: "Age Range",
+  country: "Country or Region",
+  discovery: "How People Found Marbeska",
+} satisfies Record<keyof Awaited<ReturnType<typeof analytics>>["selections"], string>;
+
 function query(filters: Filters, page?: number) {
   const params = new URLSearchParams();
   for (const [name, value] of Object.entries(filters)) {
@@ -71,19 +95,22 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <Button asChild variant="outline"><a href={`/api/admin/export${filterQuery ? `?${filterQuery}` : ""}`}>Export Survey CSV</a></Button>
     </div>
     <div className="chart-grid">
-      <ResearchChart title="Skin Concerns" data={report.concerns} />
-      <ResearchChart title="Skin Types and Sensitivity" data={report.skin} />
-      <ResearchChart title="Highest-Priority Concerns" data={report.primaryConcerns} />
       <ResearchChart title="Renewal Survey Product Votes" data={report.surveyVotes} />
       <ResearchChart title="Product Lab Priority Votes" data={report.standaloneVotes} />
       {report.historicalSurveyVotes.length > 0 && <ResearchChart title="Original Survey Product Votes" data={report.historicalSurveyVotes} />}
       {report.historicalStandaloneVotes.length > 0 && <ResearchChart title="Original Product Lab Interest" data={report.historicalStandaloneVotes} />}
-      <ResearchChart title="Future Testing Interest" data={report.testingInterest} />
-      <ResearchChart title="Willingness to Pay" data={report.prices} />
-      <ResearchChart title="Texture Preferences" data={report.textures} />
       <ResearchChart title="Survey Completions Over Time" data={report.surveyTimeline} timeline />
       <ResearchChart title="Waitlist Signups Over Time" data={report.waitlistTimeline} timeline />
     </div>
+    <section className="surface admin-section">
+      <h2>Survey Answers</h2>
+      <p className="small">Counts come from completed surveys in the selected group. When a question allows multiple choices, each selection counts. Optional fields count when answered.</p>
+      <div className="chart-grid">
+        {(Object.keys(surveyCharts) as (keyof typeof surveyCharts)[]).map(key =>
+          <ResearchChart key={key} title={surveyCharts[key]} data={report.selections[key]} maxBars={key === "country" ? 12 : undefined} />
+        )}
+      </div>
+    </section>
     <section className="surface admin-section">
       <h2>Customer Segments by Product</h2>
       <p className="small">Segments combine age range and highest-priority concern. The vote share is the percentage of the segment that chose each concept, including respondents who chose none in the denominator. Segments with at least five responses rank ahead of smaller samples. Within each group, segments are ordered by vote share. Product selection filters the cards while retaining the full segment denominator.</p>
