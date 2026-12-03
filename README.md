@@ -39,7 +39,7 @@ Run `npm run typecheck` for type checking, and `npm run build` for a production 
 - Import the project as a Next.js application and set the variables from `.env.example` in the target environment. Set `APP_URL` to that environment’s HTTPS origin. Use a separate database and service configuration for previews.
 - Run `prisma migrate deploy` and the idempotent concept seed against the target PostgreSQL database before enabling submissions. Use a provider-supported pooled connection for serverless traffic.
 - Set both Cloudflare Turnstile keys for the deployment hostname and set `RATE_LIMIT_SECRET`. Production research submissions require verification. Vercel clients are rate-limited using its proxy-provided IP header. If self-hosting, configure `TRUSTED_IP_HEADER` only for a header your proxy overwrites.
-- Set `RESEND_API_KEY`, `EMAIL_FROM` with the marbeska display name and an address on a verified sender domain, and `CONTACT_EMAIL`. Confirm that links sent in the waitlist email work on the deployed hostname.
+- Set `RESEND_API_KEY`, `EMAIL_FROM` with an address on a verified sender domain, and `CONTACT_EMAIL`. The waitlist email uses Marbeska as its display name. Confirm that links sent in the waitlist email work on the deployed hostname.
 - Set `NEXT_PUBLIC_POSTHOG_KEY` and `NEXT_PUBLIC_POSTHOG_HOST` to enable opt-in usage analytics. Keep them unset to omit analytics. Campaign attribution for research reporting stays in PostgreSQL.
 - Update concept prices and ingredient ideas when the brand team supplies final details. Finalize the privacy and terms drafts, including retention periods and the operating entity, before a public launch.
 
@@ -49,7 +49,7 @@ In Resend, verify your sending domain and create an API key with **Sending acces
 
 ```dotenv
 RESEND_API_KEY=re_your_key_here
-EMAIL_FROM="marbeska <hello@mail.yourdomain.com>"
+EMAIL_FROM="Marbeska <hello@mail.yourdomain.com>"
 MARKETING_POSTAL_ADDRESS="Your actual business mailing address"
 CRON_SECRET=your_separate_random_secret
 ```

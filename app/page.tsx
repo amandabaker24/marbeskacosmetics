@@ -25,10 +25,9 @@ export default function Home() {
   return <>
     <HeroFountain>
       <div className="hero-copy">
-        <Eyebrow>The Science of Renewal</Eyebrow>
-        <h1>In pursuit of <em>renewal.</em></h1>
-        <p className="hero-subheading">Inspired by an age-old pursuit. Informed by modern skin science.</p>
-        <p>A new approach to skin restoration, visible signs of aging, and lasting skin health.</p>
+        <h1>Preserve today. <em>Radiate tomorrow.</em></h1>
+        <p className="hero-subheading">The art of preventative skincare.</p>
+        <p>Thoughtfully developed skincare focused on lasting hydration, barrier resilience, and healthy-looking skin through every stage of life.</p>
         <div className="hero-cta">
           <p>Your answers will help us decide which skincare concept to develop first.</p>
           <div className="hero-actions">

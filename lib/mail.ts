@@ -2,7 +2,7 @@ import "server-only";
 import { Resend } from "resend";
 import { RequestError } from "./security";
 import { welcomeUnsubscribeToken } from "./waitlist-unsubscribe";
-import { collectiveWelcome } from "./welcome-email";
+import { collectiveWelcome, welcomeBrand } from "./welcome-email";
 
 export function mailConfiguration() {
   const { RESEND_API_KEY, EMAIL_FROM, APP_URL } = process.env;
@@ -14,13 +14,14 @@ export type WelcomeRecipient = { id: string; email: string; unsubscribeHash: str
 
 export function sendWelcome(configuration: ReturnType<typeof mailConfiguration>, recipient: WelcomeRecipient, marketingAddress?: string) {
   const { resend, from, base } = configuration;
+  const senderAddress = (from.match(/<([^<>]+)>\s*$/)?.[1] ?? from).trim();
   const token = welcomeUnsubscribeToken(recipient.id, recipient.unsubscribeHash);
   const unsubscribe = `${base}/unsubscribe#${token}`;
   const oneClick = new URL("/api/waitlist/unsubscribe", base);
   oneClick.searchParams.set("token", token);
 
   return resend.emails.send({
-    from,
+    from: `${welcomeBrand} <${senderAddress}>`,
     to: recipient.email,
     ...collectiveWelcome(base, unsubscribe, marketingAddress),
     headers: { "List-Unsubscribe": `<${oneClick.href}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
