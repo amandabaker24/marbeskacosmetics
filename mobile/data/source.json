@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/bsyilmaz/skincare-ingredients-dataset",
+  "commit": "4853f735dfa85825b5fba731a3547823632dd89b",
+  "sha256": {
+    "ingredients.json": "4f71e136a2d38e97ebdda3e1c467bea862e3a97332e2e43be65bca02a595c725",
+    "compatibility_rules.json": "a91175cc02d0f06ee3e958de236c9755cb9c934e9177757783faf89c3f6ff62d",
+    "LICENSE": "22a4a1e91c165fcde02711382c6eb5a4208ed3926b63343d598fe3ceb0febf2d"
+  },
+  "licenseNotice": "MIT License\n\nCopyright (c) 2026 Bayram Selim Yılmaz\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n---\n\nNOTE: The data in this repository is provided for educational and software\ndevelopment purposes only and does not constitute medical or dermatological\nadvice. See the disclaimer in README.md.\n"
+}

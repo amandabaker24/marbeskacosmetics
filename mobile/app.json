@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Marbeska",
+    "slug": "marbeska",
+    "scheme": "marbeska",
+    "version": "1.0.0",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#320B19",
+    "ios": { "bundleIdentifier": "com.marbeska.planner" },
+    "android": { "package": "com.marbeska.planner", "allowBackup": false },
+    "plugins": ["expo-router", "expo-sqlite", "expo-notifications", "expo-system-ui"]
+  }
+}
