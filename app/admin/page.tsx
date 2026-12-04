@@ -62,7 +62,7 @@ function FilterSelect({ name, label, values, value, display = (item: string) => 
 }
 
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
-  if (!(await getAdmin())) redirect("/admin/login");
+  if (!(await getAdmin())) redirect("/research-sign-in");
   const requested = filtersSchema.safeParse(await searchParams);
   const filters: Filters = requested.success ? requested.data : {};
   const report = await analytics(filters);

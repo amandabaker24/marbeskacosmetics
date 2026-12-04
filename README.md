@@ -30,7 +30,7 @@ printf '%s' "$marbeska_admin_password" | node --env-file=.env prisma/admin.mjs a
 unset marbeska_admin_password
 ```
 
-Visit `/admin/login`. Re-running the provisioning command replaces the password and revokes existing sessions. Admin sessions expire after eight hours.
+Visit `/research-sign-in`. Re-running the provisioning command replaces the password and revokes existing sessions. Admin sessions expire after eight hours.
 
 Run `npm run typecheck` for type checking, and `npm run build` for a production build.
 

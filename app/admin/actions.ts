@@ -35,5 +35,5 @@ export async function signIn(_: string, form: FormData) {
 
 export async function signOut() {
   await revokeAdminSession();
-  redirect("/admin/login");
+  redirect("/research-sign-in");
 }
