@@ -70,9 +70,9 @@ p { color: var(--muted); }
 .eyebrow { display: flex; align-items: center; gap: .7rem; color: var(--accent); text-transform: uppercase; letter-spacing: .13em; font-size: .73rem; font-weight: 650; line-height: 1.4; }
 .eyebrow span { width: 26px; height: 1px; background: var(--copper); }
 .centered { justify-content: center; }
-.hero h1 { margin: .24em 0 .28em; font-size: clamp(3.2rem, 6vw, 6.5rem); line-height: 1.04; }
+.hero h1 { margin: .24em 0 .28em; font-size: clamp(2.7rem, 5.1vw, 5.5rem); line-height: 1.04; }
 .hero-copy > p:not(.eyebrow) { max-width: 28.5rem; font-size: clamp(.98rem, 1.2vw, 1.1rem); line-height: 1.7; }
-.hero-copy > .hero-subheading { color: var(--ink); font-weight: 600; margin-bottom: .45rem; }
+.hero-copy > .hero-subheading { color: var(--ink); font-weight: 500; margin-bottom: .45rem; }
 .hero-cta { margin-top: 1.5rem; }
 .hero-cta > p { max-width: 28.5rem; }
 .hero-actions { display: flex; align-items: center; gap: 1.35rem; flex-wrap: wrap; margin-block: .65rem .45rem; }
@@ -272,7 +272,7 @@ th { font-weight: 700; }
   .nav-shell { width: calc(100% - 2rem); min-height: 64px; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-copy { padding-block: 3.2rem 2.65rem; }
-  .hero h1 { max-width: 10em; font-size: clamp(3rem, 9vw, 4.75rem); }
+  .hero h1 { max-width: 10em; font-size: clamp(2.55rem, 7.65vw, 4rem); }
   .desktop-break { display: none; }
   .hero-image { min-height: clamp(320px, 90vw, 560px); }
   .philosophy { padding-top: 3.7rem; }

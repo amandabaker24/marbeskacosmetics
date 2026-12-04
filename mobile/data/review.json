@@ -1,0 +1,1101 @@
+{
+  "ingredients": {
+    "adapalene": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "allantoin": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "aloe-vera": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "alpha-arbutin": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "argan-oil": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "argireline": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "ascorbyl-glucoside": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "astaxanthin": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "avobenzone": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "azelaic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "bakuchiol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "beeswax": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "benzoyl-peroxide": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "beta-glucan": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "betaine": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "bisabolol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "butylene-glycol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "caffeine": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "calendula-extract": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "caprylic-capric-triglyceride": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "caprylyl-glycol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "carbomer": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "centella-asiatica": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "ceramide-np": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "cetearyl-alcohol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "cetyl-alcohol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "chamomile-extract": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "cholesterol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "citric-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "cocamidopropyl-betaine": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "coco-glucoside": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "cocoa-butter": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "coconut-oil": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "coenzyme-q10": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "colloidal-oatmeal": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "copper-tripeptide-1": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "decyl-glucoside": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "denatured-alcohol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "dimethicone": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "disodium-edta": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "ectoin": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "ethylhexylglycerin": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "ferulic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "fragrance": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "gluconolactone": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "glutathione": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "glycerin": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "glyceryl-stearate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "glycolic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "glycyrrhetinic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "grapeseed-oil": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "green-tea-extract": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "homosalate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "honey": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "hyaluronic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "hydrolyzed-collagen": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "hydroquinone": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "hydroxyethylcellulose": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "isopropyl-myristate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "jojoba-oil": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "kojic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "lactic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "lactic-acid-bacteria-ferment": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "lactobionic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "lanolin": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "licorice-root-extract": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "madecassoside": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "magnesium-ascorbyl-phosphate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "mandarin-orange-extract": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "mandelic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "marula-oil": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "matrixyl": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "mineral-oil": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "mugwort-extract": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "niacinamide": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "octinoxate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "octisalate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "octocrylene": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "palmitoyl-tetrapeptide-7": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "peptide-complex-tripeptide-1": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "panthenol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "petrolatum": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "phenoxyethanol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "phytosphingosine": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "polyglutamic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "potassium-sorbate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "propanediol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "propolis-extract": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "resveratrol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "retinaldehyde": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "retinol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "retinyl-palmitate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "retinyl-retinoate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "rosehip-oil": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "salicylic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sea-buckthorn-oil": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "shea-butter": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "snail-mucin": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sodium-ascorbyl-phosphate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sodium-benzoate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sodium-cocoyl-glycinate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sodium-cocoyl-isethionate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sodium-hyaluronate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sodium-hydroxide": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sodium-lactate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sodium-laureth-sulfate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sodium-lauryl-sulfate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sodium-pca": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "squalane": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sulfur": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "sweet-almond-oil": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "tea-tree-oil": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "tetrahexyldecyl-ascorbate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "tinosorb-m": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "tinosorb-s": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "titanium-dioxide": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "tocopheryl-acetate": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "tranexamic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "trehalose": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "urea": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "uvinul-a-plus": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "ascorbic-acid": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "tocopherol": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "witch-hazel": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "xanthan-gum": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "niacinamide-zinc": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "zinc-oxide": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    },
+    "zinc-pca": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null,
+      "approvedConcerns": []
+    }
+  },
+  "concerns": {
+    "dryness": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null
+    },
+    "large-pores": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null
+    },
+    "breakouts": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null
+    },
+    "uneven-tone": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null
+    },
+    "dark-spots": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null
+    },
+    "fine-lines": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null
+    },
+    "firmness": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null
+    },
+    "redness": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null
+    },
+    "oiliness": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null
+    },
+    "texture": {
+      "approved": false,
+      "reviewer": null,
+      "date": null,
+      "studyLinks": [],
+      "approvedWording": null
+    }
+  },
+  "products": []
+}

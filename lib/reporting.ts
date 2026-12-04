@@ -173,6 +173,38 @@ function writtenResponses(answers: StoredAnswers) {
     : [{ question: "Ideal skincare product", text: answers.feedback ?? "" }];
 }
 
+function surveySelections(records: readonly { answers: StoredAnswers }[]) {
+  const counts = (read: (answers: StoredAnswers) => string | string[] | undefined) =>
+    rank(records.map(({ answers }) => {
+      const value = read(answers);
+      return typeof value === "string" ? [value] : value ?? [];
+    }));
+
+  return {
+    skinType: counts(answers => answers.skinType.type),
+    sensitivity: counts(answers => answers.skinType.sensitive || answers.skinType.type === "Sensitive" ? "Yes" : "No"),
+    concerns: counts(answers => answers.concerns),
+    priorityConcern: counts(answers => "priorityConcern" in answers ? answers.priorityConcern : undefined),
+    results: counts(answers => answers.results),
+    frustrations: counts(answers => answers.frustrations),
+    irritation: counts(answers => "irritation" in answers ? answers.irritation : undefined),
+    textures: counts(answers => answers.textures),
+    routine: counts(answers => answers.routine),
+    retinoidUse: counts(answers => "retinoidUse" in answers ? answers.retinoidUse : undefined),
+    vitaminCUse: counts(answers => "vitaminCUse" in answers ? answers.vitaminCUse : undefined),
+    sunscreen: counts(answers => "sunscreen" in answers ? answers.sunscreen : undefined),
+    performance: counts(answers => "performance" in answers ? answers.performance : undefined),
+    spending: counts(answers => answers.spending),
+    price: counts(answers => answers.price),
+    ingredients: counts(answers => answers.ingredients.choices),
+    product: counts(answers => productLabel(answers.product)),
+    testingInterest: counts(answers => "testingInterest" in answers ? answers.testingInterest : undefined),
+    age: counts(answers => answers.demographics?.age),
+    country: counts(answers => answers.demographics?.country),
+    discovery: counts(answers => answers.demographics?.discovery),
+  };
+}
+
 export async function analytics(filters: Filters) {
   const { date, survey } = reportQueries(filters);
   const [started, records, waitlist, standalone, standaloneFeedback, sources, unfilteredProducts] = await Promise.all([
@@ -200,7 +232,8 @@ export async function analytics(filters: Filters) {
   const optedIn = activeSignups.filter(row => row.marketingConsent).length;
   const surveyVotes = rank(records.filter(row => row.surveyVersion === surveyVersion && row.answers.product !== "none").map(row => [productLabel(row.answers.product)]));
   const historicalSurveyVotes = rank(records.filter(row => row.surveyVersion !== surveyVersion && row.answers.product !== "none").map(row => [productLabel(row.answers.product)]));
-  const priceCounts = new Map(rank(records.map(row => [row.answers.price])).map(item => [item.name, item.count]));
+  const selections = surveySelections(records);
+  const priceCounts = new Map(selections.price.map(item => [item.name, item.count]));
   const feedback = records.flatMap(row => writtenResponses(row.answers)
     .filter(({ text }) => text && matchesText(text, filters))
     .map(({ question, text }) => ({
@@ -212,17 +245,19 @@ export async function analytics(filters: Filters) {
   return {
     started, completed: records.length, subscribers: activeSignups.length,
     pending: pendingSignups.length, optedIn,
-    concerns: rank(records.map(row => row.answers.concerns)),
-    textures: rank(records.map(row => row.answers.textures)),
+    selections,
+    concerns: selections.concerns,
+    frustrations: selections.frustrations,
+    textures: selections.textures,
     skin: rank(records.map(({ answers }) => answers.skinType.sensitive && answers.skinType.type !== "Sensitive"
       ? [answers.skinType.type, "Sensitive"] : [answers.skinType.type])),
     surveyVotes,
     historicalSurveyVotes,
     standaloneVotes: rank(standalone.filter(row => row.ballotKey !== null).map(row => [row.concept.name])),
     historicalStandaloneVotes: rank(standalone.filter(row => row.ballotKey === null).map(row => [row.concept.name])),
-    primaryConcerns: rank(records.flatMap(({ answers }) => "priorityConcern" in answers ? [[answers.priorityConcern]] : [])),
+    primaryConcerns: selections.priorityConcern,
     segments: conceptSegments(unfilteredProducts ?? records, filters.product),
-    testingInterest: rank(records.flatMap(({ answers }) => "testingInterest" in answers ? [[answers.testingInterest]] : [])),
+    testingInterest: selections.testingInterest,
     prices: prices.map(name => ({ name, count: priceCounts.get(name) ?? 0 })),
     surveyTimeline: overTime(records.map(row => row.completedAt)),
     waitlistTimeline: overTime(joinedSignups.map(row => row.createdAt)),

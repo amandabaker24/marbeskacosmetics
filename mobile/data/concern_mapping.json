@@ -1,0 +1,74 @@
+{
+  "dryness": [
+    "Hydrates",
+    "Deeply hydrates",
+    "Intense surface hydration",
+    "Reliable hydration",
+    "Lightweight hydration",
+    "Reduces moisture loss",
+    "Locks in moisture",
+    "Reduces dryness",
+    "Strengthens moisture barrier"
+  ],
+  "large-pores": [
+    "Minimizes appearance of pores",
+    "Unclogs pores",
+    "Unclogs and shrinks pores",
+    "Blurs lines and pores"
+  ],
+  "breakouts": [
+    "Reduces blackheads and breakouts",
+    "Reduces acne",
+    "Reduces whiteheads",
+    "Calms acne",
+    "Helps acne",
+    "Clears and prevents acne"
+  ],
+  "uneven-tone": [
+    "Evens skin tone",
+    "Evens tone",
+    "Brightens and evens tone",
+    "Supports even tone",
+    "Gentle brightening"
+  ],
+  "dark-spots": [
+    "Fades dark spots",
+    "Fades dark spots and hyperpigmentation",
+    "Fades hyperpigmentation",
+    "Fades post-acne marks"
+  ],
+  "fine-lines": [
+    "Reduces fine lines",
+    "Reduces fine lines and wrinkles",
+    "Improves fine lines",
+    "Smooths fine lines",
+    "Plumps fine lines",
+    "Softens expression lines"
+  ],
+  "firmness": [
+    "Improves firmness",
+    "Supports firmness",
+    "Temporarily firms",
+    "Improves elasticity",
+    "Firms skin"
+  ],
+  "redness": [
+    "Reduces redness",
+    "Calms redness",
+    "Calms irritation and redness",
+    "Calms redness and irritation",
+    "Soothes redness"
+  ],
+  "oiliness": [
+    "Controls excess sebum",
+    "Controls oil",
+    "Reduces excess oil",
+    "Balances oil production"
+  ],
+  "texture": [
+    "Smooths texture",
+    "Improves texture",
+    "Smooths rough texture",
+    "Improves softness"
+  ]
+}

@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { signOut } from "./actions";
 import { getAdmin } from "@/lib/admin-auth";
 import { analytics, filtersSchema, productLabel, reportPriorityConcerns, reportProducts, reportVersions, themes, type Filters, type Count } from "@/lib/reporting";
-import { ages, ingredients, prices, skinTypes } from "@/lib/survey";
+import { ages, discoverySources, ingredients, prices, questions, skinTypes } from "@/lib/survey";
+import { countries } from "@/lib/countries";
 import { ResearchChart } from "@/components/charts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +13,40 @@ import { Input } from "@/components/ui/input";
 export const metadata: Metadata = { title: "Research Dashboard", robots: { index: false, follow: false } };
 const percent = (count: number, total: number) => total ? `${Math.round(100 * count / total)}%` : "—";
 const leaders = (data: Count[]) => data.filter(item => item.count === data[0]?.count).map(item => item.name).join(", ") || "—";
+
+const surveyChoiceFields = {
+  ...questions,
+  product: { ...questions.product, options: questions.product.options?.map(productLabel) },
+  sensitivity: { title: "My skin is also sensitive.", options: ["Yes", "No"] },
+  age: { title: "Age range", options: ages },
+  country: { title: "Country or region", options: countries },
+  discovery: { title: "How did you hear about us?", options: discoverySources },
+} satisfies Record<keyof Awaited<ReturnType<typeof analytics>>["selections"], { title: string; options?: readonly string[] }>;
+
+function SurveyChoiceTotals({ selections }: { selections: Awaited<ReturnType<typeof analytics>>["selections"] }) {
+  return <section className="surface admin-section" aria-labelledby="survey-choice-totals">
+    <h2 id="survey-choice-totals">Multiple-Choice Survey Answers</h2>
+    <p className="small">Counts show how many people selected each answer in completed surveys that match the survey filters. People can count toward more than one answer on questions with checkboxes.</p>
+    <div className="chart-grid">
+      {(Object.keys(selections) as (keyof typeof selections)[]).map(key => {
+        const { title, options } = surveyChoiceFields[key];
+        const counts = new Map(selections[key].map(({ name, count }) => [name, count]));
+        const choices = [...new Set([...(options ?? []), ...counts.keys()])];
+        return <details key={key} className="surface chart-card" open={key !== "country"}>
+          <summary className="cursor-pointer font-semibold">{title}</summary>
+          <div className="table-scroll" tabIndex={0} role="region" aria-label={title}>
+            <table className="small">
+              <thead><tr><th scope="col">Answer</th><th scope="col" className="text-right">People</th></tr></thead>
+              <tbody>{choices.map(choice => <tr key={choice}>
+                <th scope="row">{choice}</th><td className="text-right tabular-nums">{counts.get(choice) ?? 0}</td>
+              </tr>)}</tbody>
+            </table>
+          </div>
+        </details>;
+      })}
+    </div>
+  </section>;
+}
 
 function query(filters: Filters, page?: number) {
   const params = new URLSearchParams();
@@ -27,7 +62,7 @@ function FilterSelect({ name, label, values, value, display = (item: string) => 
 }
 
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
-  if (!(await getAdmin())) redirect("/admin/login");
+  if (!(await getAdmin())) redirect("/research-sign-in");
   const requested = filtersSchema.safeParse(await searchParams);
   const filters: Filters = requested.success ? requested.data : {};
   const report = await analytics(filters);
@@ -74,6 +109,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <ResearchChart title="Skin Concerns" data={report.concerns} />
       <ResearchChart title="Skin Types and Sensitivity" data={report.skin} />
       <ResearchChart title="Highest-Priority Concerns" data={report.primaryConcerns} />
+      <ResearchChart title="Product Frustrations" data={report.frustrations} />
       <ResearchChart title="Renewal Survey Product Votes" data={report.surveyVotes} />
       <ResearchChart title="Product Lab Priority Votes" data={report.standaloneVotes} />
       {report.historicalSurveyVotes.length > 0 && <ResearchChart title="Original Survey Product Votes" data={report.historicalSurveyVotes} />}
@@ -129,5 +165,6 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <p>{report.standaloneFeedbackCount} responses. Showing up to the 25 most recent.</p>
       {report.standaloneFeedback.length > 0 && <div className="table-scroll" tabIndex={0} role="region" aria-label="Product feedback table"><table><thead><tr><th scope="col">Date</th><th scope="col">Concept</th><th scope="col">Purchase intent</th><th scope="col">Expected price</th><th scope="col">What would help</th><th scope="col">Purchase barrier</th></tr></thead><tbody>{report.standaloneFeedback.map((item, index) => <tr key={index}><td>{item.date}</td><td>{item.product}</td><td>{item.intent}</td><td>{item.expectedPrice === undefined ? "—" : `$${item.expectedPrice}`}</td><td className="max-w-48 break-words">{item.appeal || "—"}</td><td className="max-w-48 break-words">{item.barrier || "—"}</td></tr>)}</tbody></table></div>}
     </section>
+    <SurveyChoiceTotals selections={report.selections} />
   </div>;
 }
